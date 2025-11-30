@@ -1,7 +1,7 @@
 const API_URL = "http://localhost:5000/api";
 
 
-/* ===== 🧱 CLASS OOP ===== */
+/*CLASS OOP*/
 class Transaction {
   constructor(description, amount, category) {
     this.description = description;
@@ -18,13 +18,13 @@ class Transaction {
     return `Rp ${this.amount.toLocaleString("id-ID")}`;
   }
 }
-
+// Class turunan dari Transaction: Income (Menunjukkan Inheritance)
 class Income extends Transaction {
   getType() {
     return "income";
   }
 }
-
+// Class turunan dari Transaction: Expense (Menunjukkan Inheritance)
 class Expense extends Transaction {
   getType() {
     return "expense";
