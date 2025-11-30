@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Catatan UangKu</title>
+
+  <!-- Font Awesome for icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    /* ===== CSS Variables (Match Dashboard) ===== */
+    :root {
+      --primary-color: #5d54a4; 
+      --secondary-color: #3b8d99;
+      --text-dark: #2c3e50;
+      --bg-paper: #ffffff;
+      --border-radius: 12px;
+      --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ===== Global Reset ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif; /* Menggunakan Poppins untuk konsistensi */
+    }
+
+    body {
+      height: 100vh;
+      background: var(--bg-gradient); /* Background gradient modern */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* ===== Login Box (Card Style) ===== */
+    .login-box {
+      width: 100%;
+      max-width: 400px; /* Sedikit lebih lebar */
+      background: var(--bg-paper);
+      padding: 40px; /* Padding lebih besar */
+      border-radius: var(--border-radius);
+      text-align: center;
+      box-shadow: var(--shadow-lg); /* Shadow lembut modern */
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: var(--primary-color);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    .logo-icon {
+        color: var(--secondary-color);
+        margin-right: 8px;
+        font-size: 1.6rem;
+    }
+
+    /* ===== Form Inputs ===== */
+    input {
+      width: 100%;
+      padding: 14px; /* Padding disamakan dengan dashboard */
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #dfe6e9;
+      font-size: 1rem;
+      transition: all 0.3s;
+      color: var(--text-dark);
+    }
+
+    input:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(93, 84, 164, 0.2); /* Focus ring modern */
+    }
+
+    /* ===== Button (Primary Style) ===== */
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      background: var(--primary-color); /* Warna Primary yang konsisten */
+      color: #fff;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.1s ease;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #4f4791; /* Hover state konsisten */
+    }
+    
+    button:active {
+        transform: scale(0.98);
+    }
+
+    /* ===== Error Message ===== */
+    #loginError {
+      margin-top: 20px;
+      color: var(--color-expense); /* Menggunakan warna merah yang konsisten */
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    /* Responsive adjustment */
+    @media(max-width: 480px) {
+        .login-box {
+            padding: 30px 20px;
+            border-radius: 0;
+            box-shadow: none;
+            max-width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>
+        <i class="fas fa-wallet logo-icon"></i>
+        Masuk Ke Catatan UangKu
+    </h1>
+
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+    </form>
+
+    <p id="loginError"></p>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

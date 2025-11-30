@@ -1,0 +1,343 @@
+/* ===== 1. 🎨 CSS Variables for Modern Consistency ===== */
+:root {
+  /* Colors */
+  --primary-color: #5d54a4; /* Deep, modern violet */
+  --secondary-color: #3b8d99; /* Calm teal/blue */
+  --color-income: #27ae60; /* Green for Income */
+  --color-expense: #e74c3c; /* Red for Expense */
+  --text-dark: #2c3e50;
+  --text-light: #ecf0f1;
+  --bg-gradient: linear-gradient(135deg, #5d54a4, #3b8d99);
+  --bg-paper: #ffffff;
+  --bg-body: #f4f6f8;
+
+  /* Spacing */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --border-radius: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 2. 🌐 Global Reset and Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  /* Menggunakan 100% tinggi viewport untuk memastikan centering di desktop */
+  min-height: 100vh; 
+  background: var(--bg-body); /* BACKGROUND BARU: Menggunakan warna netral (tidak ada gradien) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-dark); /* TEXT COLOR BARU: Gelap agar terbaca di background terang */
+  padding: var(--space-lg);
+  line-height: 1.6;
+}
+
+/* ===== 3. 📦 Container and Layout (Perbaikan Pemotongan Dekstop) ===== */
+.container {
+  width: 100%;
+  max-width: 650px; /* LEBAR BARU: Meningkatkan lebar kontainer untuk desktop */
+  background: transparent; /* MENGHILANGKAN BACKGROUND KONTENER */
+  color: var(--text-dark);
+  padding: var(--space-lg);
+  /* MENGHILANGKAN BORDER-RADIUS DAN SHADOW DI CONTAINER UTAMA */
+  /* border-radius: var(--border-radius); */ 
+  /* box-shadow: var(--shadow-lg); */ 
+  /* Hapus max-height di sini agar container memanjang sesuai konten di desktop */
+  /* max-height: 90vh; */ 
+  overflow-y: visible; /* Izinkan konten memanjang */
+}
+
+/* ===== 4. 📝 Header and Typography ===== */
+.header {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.header p {
+  color: #7f8c8d;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ===== 5. 💳 Card Styles (Common Blocks) ===== */
+.balance-card, .form-box, .transaction-card {
+    /* Tetap ada background, shadow, dan radius di CARD internal */
+    background: var(--bg-paper);
+    padding: var(--space-md);
+    margin-top: var(--space-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    transition: all 0.2s ease-in-out;
+}
+
+.balance-card p {
+    font-size: 1rem;
+    color: #7f8c8d;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.balance-card h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.form-box h3, .transaction-card h3 {
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* ===== 6. ⚙️ Form and Inputs ===== */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #dfe6e9;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(93, 84, 164, 0.2);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%237f8c8d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+/* ===== 7. 🚀 Buttons (Modernized) ===== */
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  border: none;
+  font-weight: 600;
+  padding: 14px;
+}
+
+.btn-primary:hover {
+  background: #4f4791;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-logout {
+    padding: 10px 16px !important;
+    width: auto !important;
+    font-size: 0.9rem;
+    background: #7f8c8d;
+}
+
+.btn-logout:hover {
+    background: #95a5a6;
+}
+
+
+/* ===== 8. 📜 Transaction List Styling (Perbaikan Wrap Angka) ===== */
+
+.transaction-list {
+  /* Memberi tinggi maksimum yang lebih masuk akal dan tetap menggunakan scroll untuk list */
+  max-height: 350px; 
+  overflow-y: auto;
+  padding-right: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-bottom: 5px;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm);
+    border-radius: 8px;
+    background: #fdfdfd;
+    border-left: 5px solid;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease;
+}
+
+.transaction-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.transaction-info {
+    flex-grow: 1;
+    min-width: 0; /* Penting: Memungkinkan info menyusut */
+    overflow: hidden; /* Penting: Mengaktifkan pemotongan teks */
+    text-overflow: ellipsis; /* Menambahkan ... jika teks terlalu panjang */
+    white-space: nowrap; /* Mencegah deskripsi turun baris */
+}
+
+.transaction-desc {
+    font-weight: 600;
+    color: var(--text-dark);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.transaction-category {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    display: block;
+    margin-top: 2px;
+}
+
+.transaction-amount {
+    font-weight: 700;
+    margin-left: var(--space-md);
+    font-size: 1rem;
+    /* Memastikan elemen ini TIDAK menyusut atau meluas, memberi prioritas pada lebarnya. */
+    white-space: nowrap; 
+    flex: 0 0 auto;
+}
+
+/* Color Coding for Item Border and Amount */
+.income {
+    border-left-color: var(--color-income);
+}
+.income .transaction-amount {
+    color: var(--color-income);
+}
+
+.expense {
+    border-left-color: var(--color-expense);
+}
+.expense .transaction-amount {
+    color: var(--color-expense);
+}
+
+/* Delete Button on Transaction Item (Optional, assuming JS adds a button) */
+.transaction-delete-btn {
+    background: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: var(--space-md);
+    transition: color 0.2s;
+    flex: 0 0 auto; /* Memastikan elemen ini TIDAK menyusut atau meluas. */
+}
+
+.transaction-delete-btn:hover {
+    color: var(--color-expense);
+}
+
+/* ===== 9. 📱 Mobile Responsive Tweaks (Minor) ===== */
+@media(max-width: 768px) { /* Mengubah breakpoint agar mencakup tablet */
+  /* Di perangkat kecil (tablet dan mobile) */
+  body {
+    padding: var(--space-md);
+  }
+  
+  .container {
+    max-width: 100%;
+    padding: var(--space-md);
+    border-radius: 0; /* Hilangkan rounded corner di layar penuh mobile */
+    box-shadow: none; /* Hilangkan shadow di layar penuh mobile */
+    /* Pastikan tinggi container 100% dari viewport di mobile */
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto; /* Izinkan scrolling vertikal jika konten melebihi 100vh */
+  }
+
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .balance-card h2 {
+    font-size: 2rem;
+  }
+
+  .btn-logout {
+      padding: 8px 12px !important;
+      font-size: 0.8rem;
+  }
+
+  /* Perbaikan Utama untuk Mobile */
+  .transaction-item {
+      /* Mengurangi padding horizontal menjadi hanya 8px (var(--space-sm)) */
+      padding: var(--space-sm); 
+  }
+
+  .transaction-amount {
+      /* Mengurangi ukuran font nominal uang agar lebih hemat ruang di mobile */
+      font-size: 0.8rem; /* Lebih kecil lagi */
+      /* Mengurangi margin agar nominal uang lebih dekat ke deskripsi */
+      margin-left: var(--space-sm);
+      /* Memastikan nominal uang selalu berada di bagian bawah item untuk tata letak yang lebih rapi (seperti gambar) */
+      align-self: flex-end; 
+  }
+  
+  .transaction-delete-btn {
+      /* Mengurangi margin pada tombol hapus */
+      margin-left: var(--space-sm);
+      /* Mengurangi ukuran font tombol hapus */
+      font-size: 0.8rem;
+  }
+
+  /* Perbaikan untuk Text Info agar lebih kecil */
+  .transaction-category {
+    font-size: 0.7rem; /* Mengompres ukuran font kategori */
+  }
+}
+
+/* Scrollbar Customization (Webkit) */
+.transaction-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transaction-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.transaction-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.transaction-list::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
